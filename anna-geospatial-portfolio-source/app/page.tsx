@@ -220,6 +220,9 @@ export default function Home() {
         </p>
         <div className="contact-row" data-depth="0.02">
           <div className="contact-links">
+            <a href="mailto:contact@annamisterkiewicz.com">
+              contact@annamisterkiewicz.com <Arrow />
+            </a>
             <a href="https://github.com/anna-misterkiewicz" target="_blank" rel="noreferrer">
               GitHub <Arrow />
             </a>
