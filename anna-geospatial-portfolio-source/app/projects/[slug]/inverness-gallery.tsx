@@ -1,0 +1,1 @@
+/mnt/data/inverness-gallery.tsx
