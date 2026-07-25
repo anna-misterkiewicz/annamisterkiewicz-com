@@ -1,5 +1,6 @@
 import ParallaxMap from "./parallax-map";
 import HeroParallax from "./hero-parallax";
+import { invernessTopographyImage } from "./project-media/inverness-image";
 
 const Arrow = () => <span aria-hidden="true">&#8599;</span>;
 
@@ -15,7 +16,7 @@ const skills = [
   {
     number: "01",
     title: "Geospatial",
-    items: "QGIS · ArcGIS · Spatial analysis · Landscape analysis · Spatial data management",
+    items: "QGIS · ArcGIS · Spatial analysis · Terrain modelling · Viewshed analysis · Spatial data management",
     note: "Confident",
   },
   {
@@ -46,6 +47,55 @@ const skills = [
 export default function Home() {
   return (
     <main>
+      <style>{`
+        .inverness-feature {
+          margin-top: 42px;
+        }
+        .inverness-visual {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 64px 28px 28px;
+          background: #d9ded4;
+          color: var(--ink);
+        }
+        .inverness-visual::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          box-shadow: inset 0 0 0 1px rgba(20, 44, 36, .12);
+        }
+        .inverness-visual img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          max-height: 440px;
+          object-fit: contain;
+          filter: saturate(.88) contrast(.98);
+          box-shadow: 0 18px 38px rgba(20, 44, 36, .16);
+        }
+        .inverness-visual .project-label {
+          z-index: 2;
+          color: var(--ink);
+          background: rgba(244, 241, 232, .82);
+          padding: 7px 9px;
+        }
+        .inverness-visual .visual-number {
+          z-index: 2;
+          color: rgba(20, 44, 36, .1);
+        }
+        @media (max-width: 800px) {
+          .inverness-feature {
+            margin-top: 28px;
+          }
+          .inverness-visual {
+            min-height: 330px;
+            padding: 58px 12px 18px;
+          }
+        }
+      `}</style>
+
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="Anna Misterkiewicz, home">
           ANNA MISTERKIEWICZ<span className="wordmark-dot">.</span>
@@ -124,18 +174,39 @@ export default function Home() {
           </div>
         </article>
 
-        <div className="next-project portfolio-note" data-depth="0.025">
-          <span className="next-number">02</span>
-          <div>
-            <p className="project-meta">PORTFOLIO / GROWING</p>
-            <h3>New work, added with evidence.</h3>
+        <article className="project-feature inverness-feature">
+          <div className="project-visual inverness-visual" aria-label="Topographic map of the Inverness Firths study area">
+            <img
+              src={invernessTopographyImage}
+              alt="Topographic map of the Beauly, Moray and Cromarty Firths showing terrain, water and analysed locations"
+            />
+            <span className="project-label">INVERNESS FIRTHS / TERRAIN &amp; VISIBILITY</span>
+            <span className="visual-number">02</span>
           </div>
-          <p>
-            Future work will be added when it demonstrates a clear question,
-            method, result and reflection.
-          </p>
-          <span className="status"><i /> In progress</span>
-        </div>
+          <div className="project-copy" data-depth="0.045">
+            <div>
+              <p className="project-meta">ARCGIS · TERRAIN MODELLING · VIEWSHEDS · REMOTE SENSING</p>
+              <h3>Terrain and visibility across the Inverness Firths</h3>
+              <p>
+                An independent GIS study of 24 locations across the Beauly, Moray
+                and Cromarty Firths, combining elevation, satellite imagery,
+                soils, hydrology and site records to test how terrain, water
+                access and visibility shaped spatial patterns.
+              </p>
+            </div>
+            <div className="project-outcome">
+              <p><strong>Outcome</strong></p>
+              <p>
+                The analysis identified water proximity as the most consistent
+                spatial factor, compared cumulative viewsheds and produced
+                evidence-led recommendations for further field research.
+              </p>
+              <a className="project-page-link" href="/projects/inverness-firths">
+                Explore project <span aria-hidden="true">&#8594;</span>
+              </a>
+            </div>
+          </div>
+        </article>
       </section>
 
       <section className="focus-band" aria-label="Current focus areas">
